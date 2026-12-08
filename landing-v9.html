@@ -1059,52 +1059,16 @@ details[open] .faq-icon { transform: rotate(45deg); }
       <div class="hero-right">
         <div class="hero-form-card">
           <div id="lead-form-body">
-            <div class="form-heading">Get a Free Diagnosis</div>
-            <div class="form-subheading">Tell us about your appliance &mdash; no commitment needed.</div>
-            <form id="lead-form" novalidate>
-              <div class="form-group">
-                <label for="f-name">Your Name</label>
-                <input type="text" id="f-name" name="name" placeholder="Jane Smith" autocomplete="name">
-                <div class="error-msg" id="err-name" role="alert">Please enter your name.</div>
-              </div>
-              <div class="form-group">
-                <label for="f-phone">Phone Number</label>
-                <input type="tel" id="f-phone" name="phone" placeholder="416-555-0123" autocomplete="tel">
-                <div class="error-msg" id="err-phone" role="alert">Please enter a valid phone number.</div>
-              </div>
-              <div class="form-group">
-                <label for="f-appliance">Appliance Type</label>
-                <div class="select-wrapper">
-                  <select id="f-appliance" name="appliance">
-                    <option value="" disabled selected>Select appliance&hellip;</option>
-                    <option value="refrigerator">Refrigerator / Fridge</option>
-                    <option value="washer">Washing Machine</option>
-                    <option value="dryer">Dryer</option>
-                    <option value="dishwasher">Dishwasher</option>
-                    <option value="oven-range">Oven / Range / Stove</option>
-                    <option value="microwave">Microwave</option>
-                    <option value="freezer">Freezer</option>
-                    <option value="ice-maker">Ice Maker</option>
-                    <option value="other">Other Appliance</option>
-                  </select>
-                </div>
-                <div class="error-msg" id="err-appliance" role="alert">Please select an appliance.</div>
-              </div>
-              <button type="submit" class="btn-form-submit">Book Free Diagnosis &#8594;</button>
-            </form>
+            <div class="form-heading">Book appliance repair</div>
+            <div class="form-subheading">Choose a time for your service visit.</div>
+            <p><a class="site-booking-button" href="/book">Book appliance repair online</a></p>
             <div class="form-reassurance">
               <span>No commitment</span>
-              <span>We call you back within 1 hour</span>
+              <span>Book online with Fixlify</span>
               <span>Free estimate</span>
             </div>
           </div>
-          <div class="form-success" id="form-success" role="alert" aria-live="polite">
-            <div class="form-success-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="form-success-title">Request Received!</div>
-            <div class="form-success-text">A certified technician will call you back within 1 hour.<br>For urgent repairs, call <strong><a href="tel:4375241053">437-524-1053</a></strong>.</div>
-          </div>
+          <p>For urgent repairs, call <a href="tel:4375241053">437-524-1053</a>.</p>
         </div>
       </div>
 
@@ -1598,7 +1562,7 @@ window.addEventListener('message',function(e){if(e.data&&e.data.type==='fixlify-
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         Call 437-524-1053
       </a>
-      <p class="final-cta-alt">Or fill the form above &mdash; we will call you back within 1 hour.</p>
+      <p class="final-cta-alt">Or <a href="/book">book your repair online</a>.</p>
       <p class="final-cta-hours">Mon&ndash;Fri 8am&ndash;8pm &nbsp;&middot;&nbsp; Sat 9am&ndash;6pm &nbsp;&middot;&nbsp; Sun 10am&ndash;5pm</p>
     </div>
   </div>
@@ -1719,81 +1683,7 @@ window.addEventListener('message',function(e){if(e.data&&e.data.type==='fixlify-
     fadeEls.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  /* ---- Form validation ---- */
-  var form = document.getElementById('lead-form');
-  if (!form) return;
-
-  function showError(fieldEl, errEl) {
-    fieldEl.classList.add('error');
-    errEl.classList.add('visible');
-  }
-
-  function clearError(fieldEl, errEl) {
-    fieldEl.classList.remove('error');
-    errEl.classList.remove('visible');
-  }
-
-  function attachClearListener(fieldEl, errEl) {
-    var eventType = fieldEl.tagName === 'SELECT' ? 'change' : 'input';
-    fieldEl.addEventListener(eventType, function () {
-      if (fieldEl.value.trim()) clearError(fieldEl, errEl);
-    });
-  }
-
-  var nameEl = document.getElementById('f-name');
-  var nameErr = document.getElementById('err-name');
-  var phoneEl = document.getElementById('f-phone');
-  var phoneErr = document.getElementById('err-phone');
-  var applianceEl = document.getElementById('f-appliance');
-  var applianceErr = document.getElementById('err-appliance');
-
-  attachClearListener(nameEl, nameErr);
-  attachClearListener(phoneEl, phoneErr);
-  attachClearListener(applianceEl, applianceErr);
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var valid = true;
-
-    /* Name */
-    if (!nameEl.value.trim() || nameEl.value.trim().length < 2) {
-      showError(nameEl, nameErr);
-      valid = false;
-    } else {
-      clearError(nameEl, nameErr);
-    }
-
-    /* Phone — require 10+ digits */
-    var digits = phoneEl.value.replace(/\D/g, '');
-    if (digits.length < 10) {
-      showError(phoneEl, phoneErr);
-      valid = false;
-    } else {
-      clearError(phoneEl, phoneErr);
-    }
-
-    /* Appliance */
-    if (!applianceEl.value) {
-      showError(applianceEl, applianceErr);
-      valid = false;
-    } else {
-      clearError(applianceEl, applianceErr);
-    }
-
-    if (valid) {
-      var formBody = document.getElementById('lead-form-body');
-      var successEl = document.getElementById('form-success');
-      if (formBody) formBody.style.display = 'none';
-      if (successEl) successEl.classList.add('visible');
-
-      /* Production: POST to your endpoint
-      var data = new FormData(form);
-      fetch('/api/leads', { method: 'POST', body: data });
-      */
-    }
-  });
-
-}());
+  }());
 </script>
 
 </body>

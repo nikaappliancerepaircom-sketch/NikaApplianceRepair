@@ -451,35 +451,10 @@
     <section class="contact-section" id="contact">
         <div class="container">
             <h2 class="section-title">Get Your Business Account Today</h2>
-            <p class="section-subtitle">Fill out the form or call our business line: 437-524-1053</p>
+            <p class="section-subtitle">Book online or call our business line: 437-524-1053</p>
             
             <div class="contact-form-wrapper">
-                <form class="business-form">
-                    <div class="form-row">
-                        <input type="text" placeholder="Company Name" required>
-                        <input type="text" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-row">
-                        <input type="email" placeholder="Email Address" required>
-                        <input type="tel" placeholder="Phone Number" required>
-                    </div>
-                    <div class="form-row">
-                        <input type="number" placeholder="Number of Properties" min="1" required>
-                        <select required>
-                            <option value="">Property Type</option>
-                            <option>Residential</option>
-                            <option>Commercial</option>
-                            <option>Mixed</option>
-                        </select>
-                    </div>
-                    <textarea placeholder="Tell us about your properties and needs" rows="4"></textarea>
-                    <button type="submit" class="submit-btn">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                        </svg>
-                        Create Business Account
-                    </button>
-                </form>
+                <p><a class="site-booking-button" href="/book">Book appliance repair online</a></p>
                 
                 <div class="contact-info-box">
                     <h3>Direct Business Line</h3>
@@ -533,10 +508,7 @@
 
     <script>
         // Form handling
-        document.querySelector('.business-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you! We\'ll contact you within 1 business day to set up your account.');
-        });
+
     </script>
 </body>
 </html>

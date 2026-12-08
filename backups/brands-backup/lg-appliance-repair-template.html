@@ -737,58 +737,7 @@
             </div>
             
             <div class="booking-form-container">
-                <form class="booking-form">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Your Name</label>
-                            <input type="text" placeholder="John Smith" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Phone Number</label>
-                            <input type="tel" placeholder="(416) 123-4567" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Email Address</label>
-                            <input type="email" placeholder="john@email.com" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>LG Appliance Type</label>
-                            <select required>
-                                <option value="">Select your appliance</option>
-                                <option>LG Refrigerator</option>
-                                <option>LG Washer</option>
-                                <option>LG Dryer</option>
-                                <option>LG Dishwasher</option>
-                                <option>LG Range/Oven</option>
-                                <option>LG Microwave</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group full-width">
-                            <label>Model Number (if known)</label>
-                            <input type="text" placeholder="e.g., LFXS26973S">
-                        </div>
-                        
-                        <div class="form-group full-width">
-                            <label>Describe the Issue</label>
-                            <textarea rows="3" placeholder="My LG refrigerator is not cooling..."></textarea>
-                        </div>
-                    </div>
-                    
-                    <button type="submit" class="submit-btn">
-                        <span>Get Instant Quote - Save $40</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-                    
-                    <div class="form-footer">
-                        <span>✓ No Service Fee with Repair</span>
-                        <span>✓ 90-Day Warranty</span>
-                        <span>✓ Licensed & Insured</span>
-                    </div>
-                </form>
+                <p><a class="site-booking-button" href="/book">Book appliance repair online</a></p>
             </div>
         </div>
     </section>
@@ -1210,10 +1159,7 @@
         });
 
         // Form Submission
-        document.querySelector('.booking-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you! We will contact you within 30 minutes to confirm your LG appliance repair appointment.');
-        });
+
 
         // Smooth Scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {

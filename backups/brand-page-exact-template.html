@@ -676,63 +676,7 @@
             <p class="section-subtitle">Fill out the form below or call us at 437-524-1053</p>
             
             <div class="booking-form-wrapper">
-                <form class="booking-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Your Name *</label>
-                            <input type="text" required placeholder="John Smith">
-                        </div>
-                        <div class="form-group">
-                            <label>Phone Number *</label>
-                            <input type="tel" required placeholder="(416) 123-4567">
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Email Address *</label>
-                            <input type="email" required placeholder="john@email.com">
-                        </div>
-                        <div class="form-group">
-                            <label>Postal Code *</label>
-                            <input type="text" required placeholder="M5V 3A8">
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>{{BRAND}} Appliance Type *</label>
-                            <select required>
-                                <option value="">Select your {{BRAND}} appliance</option>
-                                <option>{{BRAND}} Refrigerator</option>
-                                <option>{{BRAND}} Washer</option>
-                                <option>{{BRAND}} Dryer</option>
-                                <option>{{BRAND}} Dishwasher</option>
-                                <option>{{BRAND}} Range/Oven</option>
-                                <option>{{BRAND}} Microwave</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Model Number (if known)</label>
-                            <input type="text" placeholder="e.g., {{BRAND_MODEL_EXAMPLE}}">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group full-width">
-                        <label>Describe the Issue *</label>
-                        <textarea required rows="4" placeholder="My {{BRAND}} refrigerator is not cooling properly. The freezer works but the fridge section is warm..."></textarea>
-                    </div>
-                    
-                    <div class="form-submit">
-                        <button type="submit" class="submit-btn">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
-                            </svg>
-                            BOOK {{BRAND}} REPAIR - SAVE $40
-                        </button>
-                        <p class="form-note">✅ No service fee with repair • 90-day warranty • Same-day service available</p>
-                    </div>
-                </form>
+                <p><a class="site-booking-button" href="/book">Book appliance repair online</a></p>
             </div>
         </div>
     </section>
@@ -868,10 +812,7 @@
         });
 
         // Form Submission
-        document.querySelector('.booking-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you! We will contact you within 30 minutes to confirm your {{BRAND}} appliance repair appointment.');
-        });
+
 
         // Smooth Scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
